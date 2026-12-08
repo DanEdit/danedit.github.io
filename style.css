@@ -304,6 +304,25 @@ button { font: inherit; cursor: pointer; }
 }
 .ig-badge svg { width: 20px; height: 20px; fill: currentColor; }
 
+/* GitHub: dunkles Kapitel mit Logo */
+.chapter.dark { background: #000; color: #f5f5f7; }
+.chapter.dark .eyebrow { color: #a1a1a6; }
+.gh-logo {
+  display: grid;
+  place-items: center;
+  width: min(300px, 70vw);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border-radius: 36px;
+  background: linear-gradient(145deg, #1d1d1f, #0b0b0c);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  color: #f5f5f7;
+  transition: transform 0.6s var(--spring);
+}
+.gh-logo.visible:hover { transform: scale(1.04); }
+.gh-logo svg { width: 46%; height: 46%; fill: currentColor; }
+.gh-text { max-width: 640px; margin: 48px auto 0; font-size: clamp(1.2rem, 2.6vw, 1.6rem); font-weight: 600; line-height: 1.4; letter-spacing: -0.02em; color: #a1a1a6; }
+
 /* ---------- Teilen ---------- */
 .share-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); max-width: 760px; margin: 0 auto; }
 .share-card {
