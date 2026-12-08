@@ -192,6 +192,11 @@ button { font: inherit; cursor: pointer; }
 
 .card-mw { background: linear-gradient(160deg, #e9f9ef, #c7efd6); }
 
+.card-gh { color: #f5f5f7; background: linear-gradient(160deg, #1d1d1f, #000); }
+.card-gh-logo { position: absolute; left: 50%; bottom: 18%; width: 46%; transform: translateX(-50%); fill: #f5f5f7; transition: transform 0.8s var(--spring); }
+.card-gh:hover .card-gh-logo { transform: translateX(-50%) scale(1.06); }
+.card-gh .card-plus { background: rgba(255, 255, 255, 0.85); color: #1d1d1f; }
+
 /* 3D-Modell in der MakerWorld-Karte */
 .card-model { position: absolute; left: 0; right: 0; bottom: 10%; height: 55%; }
 
