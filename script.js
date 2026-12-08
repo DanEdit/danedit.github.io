@@ -36,6 +36,11 @@ const lightups = [...document.querySelectorAll("[data-lightup]")].map((el) => {
 
 const zooms = [...document.querySelectorAll("[data-zoom]")];
 
+// GitHub: Codezeilen fliegen beim Scrollen ins Logo
+const ghStage = document.querySelector("[data-gh]");
+const ghLogo = ghStage && ghStage.querySelector(".gh-logo");
+const ghLines = ghStage ? [...ghStage.querySelectorAll(".gh-line")] : [];
+
 // Intro: Startzustand (groß + mittig) aus der Endposition berechnen
 const intro = document.querySelector("[data-intro]");
 const introStage = intro && intro.querySelector(".hero-sticky");
@@ -92,6 +97,25 @@ function onScroll() {
     const p = clamp(-r.top / (r.height - vh));
     z.querySelector(".zoom-media").style.setProperty("--p", p.toFixed(3));
   });
+
+  // GitHub: Zeilen starten verteilt, ziehen sich ins Logo, Logo baut sich auf
+  if (ghStage) {
+    const r = ghStage.getBoundingClientRect();
+    const p = clamp((vh - r.top - r.height * 0.3) / (vh * 0.7));
+    const w = r.width / 2, h = r.height / 2;
+    ghLines.forEach((line, i) => {
+      const q = clamp((p - 0.12 - i * 0.04) / 0.55);
+      const e = easeInOut(q);
+      const sx = +line.dataset.x * Math.max(0, w - line.offsetWidth / 2 - 8);
+      const sy = +line.dataset.y * Math.max(0, h - line.offsetHeight / 2 - 8);
+      line.style.transform = `translate(-50%, -50%) translate(${sx * (1 - e)}px, ${sy * (1 - e)}px) scale(${1 - 0.6 * e})`;
+      line.style.opacity = clamp(q * 5) * clamp((1 - q) * 2.5);
+    });
+    const k = easeInOut(clamp((p - 0.3) / 0.65));
+    ghLogo.style.transform = `scale(${0.7 + 0.3 * k})`;
+    ghLogo.style.opacity = 0.25 + 0.75 * k;
+    ghLogo.style.boxShadow = `0 30px 60px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.08), 0 0 ${80 * k}px rgba(63,185,80,${0.35 * k})`;
+  }
 
   // Wörter leuchten nacheinander auf, während der Absatz nach oben wandert
   lightups.forEach(({ el, words }) => {

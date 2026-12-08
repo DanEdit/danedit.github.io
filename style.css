@@ -273,7 +273,7 @@ button { font: inherit; cursor: pointer; }
 
 /* Eigenes 3D-Modell */
 .model-stage { height: 380px; margin: -32px auto 0; max-width: 820px; }
-.model-stage + .lightup { margin-top: 0; }
+.model-stage + .lightup, .gh-stage + .lightup { margin-top: 0; }
 @media (max-width: 600px) { .model-stage { height: 290px; margin: -24px auto 8px; } }
 .model-stage canvas, .card-model canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 1s var(--ease); }
 .model-stage.ready canvas, .card-model.ready canvas { opacity: 1; }
@@ -312,21 +312,37 @@ button { font: inherit; cursor: pointer; }
 /* GitHub: dunkles Kapitel mit Logo */
 .chapter.dark { background: #000; color: #f5f5f7; }
 .chapter.dark .eyebrow { color: #a1a1a6; }
+.gh-stage { position: relative; height: 420px; max-width: 820px; margin: -32px auto 0; overflow: hidden; }
 .gh-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
   display: grid;
   place-items: center;
-  width: min(300px, 70vw);
+  width: min(260px, 60vw);
   aspect-ratio: 1;
-  margin: 0 auto;
+  margin: calc(min(260px, 60vw) / -2) 0 0 calc(min(260px, 60vw) / -2);
   border-radius: 36px;
   background: linear-gradient(145deg, #1d1d1f, #0b0b0c);
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   color: #f5f5f7;
-  transition: transform 0.6s var(--spring);
 }
-.gh-logo.visible:hover { transform: scale(1.04); }
-.gh-logo svg { width: 46%; height: 46%; fill: currentColor; }
-.gh-text { max-width: 640px; margin: 48px auto 0; font-size: clamp(1.2rem, 2.6vw, 1.6rem); font-weight: 600; line-height: 1.4; letter-spacing: -0.02em; color: #a1a1a6; }
+.gh-logo svg { width: 46%; height: 46%; fill: currentColor; transition: transform 0.6s var(--spring); }
+.gh-logo:hover svg { transform: scale(1.08); }
+.gh-line {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  white-space: nowrap;
+  font: 500 0.95rem/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color: #3fb950;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.chapter.dark .lightup span { color: #3a3a3c; }
+.chapter.dark .lightup span.on { color: #f5f5f7; }
+@media (max-width: 600px) { .gh-stage { height: 340px; margin: -24px auto 8px; } .gh-line { font-size: 0.8rem; } }
 
 /* ---------- Teilen ---------- */
 .share-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); max-width: 760px; margin: 0 auto; }
@@ -414,4 +430,6 @@ button { font: inherit; cursor: pointer; }
   .zoom-sticky { position: static; height: auto; padding: 0 22px; }
   .zoom-media { --p: 1 !important; border-radius: 28px; }
   .lightup span { color: var(--text); }
+  .chapter.dark .lightup span { color: #f5f5f7; }
+  .gh-line { display: none; }
 }
