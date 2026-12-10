@@ -86,7 +86,7 @@ button { font: inherit; cursor: pointer; }
   position: sticky;
   top: 52px;
   /* Endposition: Inhalt oben, darunter normaler Abschnittsabstand zur Übersicht */
-  padding: 80px 0 120px;
+  padding: 40px 0 120px;
 }
 .avatar {
   width: 104px;
