@@ -441,10 +441,12 @@ button { font: inherit; cursor: pointer; }
   background: #1d1d1f;
   color: #fff;
   font-size: 0.95rem;
-  transform: translate(-50%, 200%);
-  transition: transform 0.5s var(--spring);
+  transform: translate(-50%, calc(100% + 60px));
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.5s var(--spring), opacity 0.3s, visibility 0s 0.5s;
 }
-.toast.show { transform: translate(-50%, 0); }
+.toast.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition: transform 0.5s var(--spring), opacity 0.3s; }
 
 /* ---------- Einblenden beim Scrollen ---------- */
 .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); }
