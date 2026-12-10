@@ -79,16 +79,14 @@ button { font: inherit; cursor: pointer; }
 /* ---------- Hero / Intro ---------- */
 /* Der Hero ist höher als der Bildschirm: Solange man durch ihn scrollt,
    bleibt der Inhalt stehen und wandert vom Intro in die Endposition. */
-.hero { height: calc(100vh - 52px + 90vh); height: calc(100svh - 52px + 90vh); position: relative; text-align: center; }
+.hero { position: relative; text-align: center; }
+/* Scrollstrecke fürs Intro: so lange bleibt der Inhalt oben stehen */
+.hero::after { content: ""; display: block; height: 90vh; }
 .hero-sticky {
   position: sticky;
   top: 52px;
-  height: calc(100vh - 52px);
-  height: calc(100svh - 52px);
-  min-height: 560px;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
+  /* Endposition: Inhalt oben, darunter normaler Abschnittsabstand zur Übersicht */
+  padding: 80px 0 120px;
 }
 .avatar {
   width: 104px;
@@ -152,7 +150,7 @@ button { font: inherit; cursor: pointer; }
 /* Diese Teile erscheinen erst beim Scrollen */
 [data-later] { opacity: 0; }
 .scroll-hint {
-  position: absolute;
+  position: fixed;
   left: 50%;
   bottom: 28px;
   width: 28px;
@@ -486,6 +484,7 @@ button { font: inherit; cursor: pointer; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal, .reveal-scale { opacity: 1; transform: none; }
   .hero { height: auto; }
+  .hero::after { display: none; }
   .hero-sticky { position: static; }
   [data-later] { opacity: 1; }
   .scroll-hint { display: none; }

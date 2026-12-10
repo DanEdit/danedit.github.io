@@ -83,12 +83,14 @@ function measureIntro() {
   const box = introStage.getBoundingClientRect();
   const a = introAvatar.getBoundingClientRect();
   const t = introTitle.getBoundingClientRect();
+  // Startzustand wird im sichtbaren Bereich unter der Navigation zentriert
+  const stageH = innerHeight - parseFloat(getComputedStyle(introStage).top);
   // Startgrößen: Bild deutlich größer, Name so groß wie es die Breite zulässt
-  const A = Math.min(240, innerWidth * 0.55, box.height * 0.32) / a.height;
+  const A = Math.min(240, innerWidth * 0.55, stageH * 0.32) / a.height;
   const T = Math.min(1.45, (innerWidth * 0.9) / t.width);
   const gap = 28;
   const total = a.height * A + gap + t.height * T;
-  const top = (box.height - total) / 2;
+  const top = (stageH - total) / 2;
   introGeo = {
     A, T,
     dyA: top + (a.height * A) / 2 - (a.top - box.top + a.height / 2),
