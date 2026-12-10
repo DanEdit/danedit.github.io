@@ -36,6 +36,33 @@ const lightups = [...document.querySelectorAll("[data-lightup]")].map((el) => {
 
 const zooms = [...document.querySelectorAll("[data-zoom]")];
 
+// Hero: "Programmieren." wird Buchstabe für Buchstabe eingetippt.
+// Ohne data-type (oder mit "Bewegung reduzieren") bleibt der Text einfach stehen.
+const typed = reduceMotion ? null : document.querySelector("[data-type]");
+let typeStarted = false;
+let startTyping = () => {};
+if (typed) {
+  const chars = [...typed.textContent].map((c) => {
+    const s = document.createElement("span");
+    s.className = "ch";
+    s.textContent = c;
+    return s;
+  });
+  const caret = document.createElement("span");
+  caret.className = "caret";
+  typed.replaceChildren(caret, ...chars);
+  startTyping = () => {
+    if (typeStarted) return;
+    typeStarted = true;
+    caret.classList.add("typing");
+    chars.forEach((ch, i) => setTimeout(() => {
+      ch.classList.add("on");
+      ch.after(caret);
+      if (i === chars.length - 1) caret.classList.remove("typing");
+    }, 250 + i * 85 + Math.random() * 40));
+  };
+}
+
 // GitHub: Codezeilen fliegen beim Scrollen ins Logo
 const ghStage = document.querySelector("[data-gh]");
 const ghLogo = ghStage && ghStage.querySelector(".gh-logo");
@@ -87,6 +114,7 @@ function onScroll() {
       const q = clamp((p - 0.45 - i * 0.1) / 0.25);
       el.style.opacity = q;
       el.style.transform = `translateY(${24 * (1 - q)}px)`;
+      if (q > 0.95 && el.contains(typed)) startTyping();
     });
     introHint.style.opacity = clamp(1 - p * 5);
   }

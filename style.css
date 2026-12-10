@@ -120,6 +120,35 @@ button { font: inherit; cursor: pointer; }
   letter-spacing: -0.03em;
   margin-top: 16px;
 }
+/* "Programmieren." wird wie im Terminal eingetippt */
+.typed {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  background: linear-gradient(90deg, #0071e3, #7c3aed);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  white-space: nowrap;
+}
+.typed .ch { visibility: hidden; }
+.typed .ch.on { visibility: visible; }
+.caret { display: inline-block; width: 0; position: relative; }
+.caret::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  bottom: -0.1em;
+  width: 0.09em;
+  height: 1.05em;
+  min-width: 2px;
+  border-radius: 1px;
+  background: #7c3aed;
+  animation: caret-blink 1.05s steps(1) infinite;
+}
+.caret.typing::after { animation: none; }
+@keyframes caret-blink { 50% { opacity: 0; } }
+
 /* Diese Teile erscheinen erst beim Scrollen */
 [data-later] { opacity: 0; }
 .scroll-hint {
