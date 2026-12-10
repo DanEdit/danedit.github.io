@@ -1,5 +1,5 @@
 // ==========================================================
-// DANEDIT – Scroll-Animationen im Stil einer Apple-Produktseite
+// DANEDIT – Scroll-Animationen
 // ==========================================================
 
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
