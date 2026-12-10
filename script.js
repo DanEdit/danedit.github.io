@@ -114,7 +114,7 @@ function onScroll() {
     const k = easeInOut(clamp((p - 0.3) / 0.65));
     ghLogo.style.transform = `scale(${0.7 + 0.3 * k})`;
     ghLogo.style.opacity = 0.25 + 0.75 * k;
-    ghLogo.style.boxShadow = `0 30px 60px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.08), 0 0 ${80 * k}px rgba(63,185,80,${0.35 * k})`;
+    ghLogo.style.boxShadow = `0 30px 60px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.08), 0 0 ${80 * k}px rgba(124,58,237,${0.4 * k})`;
   }
 
   // Wörter leuchten nacheinander auf, während der Absatz nach oben wandert
